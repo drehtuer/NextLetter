@@ -1,5 +1,6 @@
 = NextLetter
 :toc: macro
+:editor-url: https://drehtuer.github.io/NextLetter/editor/
 
 Write letters in AsciiDoc and print them as PDF, laid out to DIN 5008:
 the address shows through the window of a DL/C6/C5 window envelope, and fold
@@ -9,18 +10,14 @@ Everything runs in the browser: https://asciidoctor.org[Asciidoctor.js]
 converts the text, https://pagedjs.org[Paged.js] paginates it. No LaTeX,
 no server-side rendering.
 
+*link:{editor-url}[Open the letter editor]*
+
 toc::[]
 
 == Usage
 
-The editor is a static web page. Serve the folder with any web server
-(ES modules don't load from `file://`), for example:
-
-[source,sh]
-----
-python3 -m http.server 8000
-# open http://localhost:8000
-----
+The editor is a static web page, published on GitHub Pages together with
+this documentation: link:{editor-url}[open the editor].
 
 Type on the left, the preview on the right updates as you type.
 *Print / PDF* opens the browser's print dialog; choose _Save as PDF_.
@@ -152,7 +149,17 @@ the address field, the info block and the text area in the preview.
 |`css/preview.css` |Screen-only look of the preview (page shadows, guides).
 |`examples/` |Example letters.
 |`vendor/` |Asciidoctor.js and Paged.js (MIT), see `scripts/update-vendor.sh`.
+|`scripts/build-site.mjs` |Builds the GitHub Pages site: this documentation plus the editor.
+|`.github/workflows/pages.yml` |Publishes the site for each release tag.
 |===
+
+== Releases
+
+Pushing a tag `v*` (for example by creating a release on GitHub) builds
+the site and publishes it on GitHub Pages: this documentation at the root,
+the editor under `editor/`. The version is shown in the documentation
+header and in the editor toolbar. The workflow can also be started by
+hand (_Actions → Pages → Run workflow_).
 
 The preview runs in a sandboxed iframe, so scripts in a letter (AsciiDoc
 passthrough) can't reach the editor.
