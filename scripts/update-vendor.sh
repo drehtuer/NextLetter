@@ -1,12 +1,13 @@
 #!/bin/sh
 # Downloads the browser builds of Asciidoctor.js and Paged.js into vendor/.
 # Usage: scripts/update-vendor.sh [asciidoctor-version] [pagedjs-version]
+# The Asciidoctor.js version defaults to the one in package.json (used to
+# build the documentation), so both stay the same.
 set -eu
 
-ASCIIDOCTOR_VERSION="${1:-4.2.1}"
-PAGEDJS_VERSION="${2:-0.4.3}"
-
 root="$(cd "$(dirname "$0")/.." && pwd)"
+ASCIIDOCTOR_VERSION="${1:-$(node -p "require('$root/package.json').devDependencies['@asciidoctor/core']")}"
+PAGEDJS_VERSION="${2:-0.4.3}"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 
