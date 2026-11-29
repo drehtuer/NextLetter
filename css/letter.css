@@ -1,0 +1,117 @@
+/* DIN 5008 letter layout for Paged.js.
+ *
+ * Page 1 parts (letterhead, address field, info block, marks) are placed
+ * absolutely on the page sheet; positions are page coordinates in mm.
+ * The flowing text starts below the address field: `@page :first` gets its
+ * top margin from js/letter.js, depending on form A or B.
+ */
+
+:root {
+  --letter-font: "Liberation Sans", Arial, Helvetica, sans-serif;
+  --letter-size: 11pt;
+  --letter-line: 1.35;
+  --mark-color: #000;
+}
+
+@page {
+  size: A4;
+  margin: 20mm 20mm 25mm 25mm;
+
+  @bottom-right {
+    font-family: var(--letter-font);
+    font-size: 8pt;
+    vertical-align: top;
+    padding-top: 5mm;
+  }
+}
+
+/* No page number on a single page letter (class set after rendering). */
+html.single-page .pagedjs_margin-bottom-right { visibility: hidden; }
+
+html {
+  font-family: var(--letter-font);
+  font-size: var(--letter-size);
+  line-height: var(--letter-line);
+  color: #000;
+}
+
+body { margin: 0; }
+
+/* ---- Flowing content ---------------------------------------------------- */
+
+.letter-subject {
+  font-size: 1em;
+  font-weight: bold;
+  margin: 0 0 calc(2em * var(--letter-line));
+}
+
+.letter-body p { margin: 0 0 calc(1em * var(--letter-line)); }
+.letter-body .paragraph, .letter-body .ulist, .letter-body .olist { margin: 0; }
+.letter-body ul, .letter-body ol { margin: 0 0 calc(1em * var(--letter-line)); padding-left: 6mm; }
+.letter-body li p { margin: 0; }
+.letter-body h2, .letter-body h3 { font-size: 1em; margin: calc(1em * var(--letter-line)) 0 0; }
+.letter-body table { border-collapse: collapse; margin-bottom: 1em; }
+.letter-body td, .letter-body th { border: 0.5pt solid #888; padding: 1mm 2mm; text-align: left; vertical-align: top; }
+.letter-body pre { font-size: 0.9em; white-space: pre-wrap; }
+
+/* [.signature] paragraph: room for a handwritten signature above it. */
+.letter-body .signature { margin-top: 15mm; }
+
+/* Keep greeting and signature together. */
+.letter-body .closing { break-after: avoid; }
+
+.page-break { break-after: page; }
+
+/* ---- Page 1 parts ------------------------------------------------------- */
+
+.din-first-page { position: absolute; inset: 0; pointer-events: none; }
+.din-first-page > * { position: absolute; }
+
+.din-letterhead {
+  top: 12mm;
+  right: 20mm;
+  width: 120mm;
+  text-align: right;
+  font-size: 8.5pt;
+  line-height: 1.4;
+}
+.din-letterhead-name { font-size: 14pt; font-weight: bold; margin-bottom: 1mm; }
+/* Form A leaves only 27 mm above the address field. */
+.din-form-a .din-letterhead { top: 5mm; }
+
+/* Address field 85 x 45 mm: 17.7 mm supplement zone + 27.3 mm address zone. */
+.din-address {
+  left: 20mm;
+  width: 85mm;
+  height: 45mm;
+}
+.din-zone {
+  box-sizing: border-box;
+  height: 17.7mm;
+  padding: 0 5mm 1mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  font-size: 7.5pt;
+  line-height: 1.25;
+}
+.din-return { text-decoration: underline; white-space: nowrap; overflow: hidden; }
+.din-notice { font-weight: bold; margin-top: 0.5mm; }
+.din-recipient {
+  box-sizing: border-box;
+  height: 27.3mm;
+  padding: 0 5mm;
+  font-size: 10.5pt;
+  line-height: 4.23mm;
+  overflow: hidden;
+}
+
+/* Info block: 125 mm from the left edge, 75 mm wide. */
+.din-info-wrap { left: 125mm; width: 75mm; font-size: 9pt; line-height: 1.4; }
+.din-info { border-collapse: collapse; }
+.din-info th { font-weight: normal; text-align: left; padding: 0 3mm 0 0; white-space: nowrap; }
+.din-info td { padding: 0; }
+
+/* Fold and hole marks on the left edge. */
+.din-mark { left: 5mm; width: 5mm; border-top: 0.25pt solid var(--mark-color); }
+.din-hole { width: 8mm; }

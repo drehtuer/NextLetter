@@ -1,0 +1,26 @@
+= Kündigung meines Mobilfunkvertrags
+:sender: Max Mustermann | Musterweg 1 | 12345 Musterstadt
+:sender-contact: Tel. 0123 456789 | max@example.org
+:recipient: Beispiel Mobilfunk GmbH | Kundenservice | Postfach 10 20 30 | 54321 Beispielstadt
+:notice: Einschreiben
+:info: Kundennummer: 4711-0815 | Vertragsnummer: 99 123 456
+:place: Musterstadt
+// Without :date: the current date is used.
+// :date: 29. November 2026
+// :din-form: A
+// :foldmarks!:
+// :holemark!:
+
+Sehr geehrte Damen und Herren,
+
+hiermit kündige ich meinen Mobilfunkvertrag mit der oben genannten Vertragsnummer
+fristgerecht zum nächstmöglichen Zeitpunkt.
+
+Bitte bestätigen Sie mir die Kündigung sowie das genaue Vertragsende schriftlich.
+Einer Rufnummernmitnahme stimme ich nicht zu.
+
+[.closing]
+Mit freundlichen Grüßen
+
+[.signature]
+Max Mustermann

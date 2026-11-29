@@ -1,0 +1,164 @@
+= NextLetter
+:toc: macro
+
+Write letters in AsciiDoc and print them as PDF, laid out to DIN 5008:
+the address shows through the window of a DL/C6/C5 window envelope, and fold
+and hole marks are printed on the left edge.
+
+Everything runs in the browser: https://asciidoctor.org[Asciidoctor.js]
+converts the text, https://pagedjs.org[Paged.js] paginates it. No LaTeX,
+no server-side rendering.
+
+toc::[]
+
+== Usage
+
+The editor is a static web page. Serve the folder with any web server
+(ES modules don't load from `file://`), for example:
+
+[source,sh]
+----
+python3 -m http.server 8000
+# open http://localhost:8000
+----
+
+Type on the left, the preview on the right updates as you type.
+*Print / PDF* opens the browser's print dialog; choose _Save as PDF_.
+In the dialog, keep the scale at 100 % and turn off headers and footers,
+otherwise the address moves out of the window.
+
+The text is kept in the browser (local storage) between visits.
+*Save .adoc* downloads it, *Open…* loads a file.
+
+== Writing a letter
+
+[source,asciidoc]
+----
+= Kündigung meines Vertrags                 // <1>
+:sender: Max Mustermann | Musterweg 1 | 12345 Musterstadt
+:sender-contact: Tel. 0123 456789 | max@example.org
+:recipient: Firma GmbH | Kundenservice | Postfach 10 20 30 | 54321 Beispielstadt
+:notice: Einschreiben
+:info: Kundennummer: 4711 | Vertragsnummer: 0815
+:place: Musterstadt
+
+Sehr geehrte Damen und Herren,
+
+hiermit kündige ich …
+
+<<<                                          // <2>
+
+Weiterer Text auf Seite 2.
+
+[.closing]
+Mit freundlichen Grüßen
+
+[.signature]                                 // <3>
+Max Mustermann
+----
+<1> The document title is the subject line.
+<2> `<<<` forces a new page.
+<3> `[.signature]` leaves room for a handwritten signature above the name.
+
+`|` separates lines in an attribute.
+
+[cols="1,3"]
+|===
+|Attribute |Meaning
+
+|`sender`
+|Your name and address. The first line is the name in the letterhead; all
+lines together form the return address above the recipient.
+
+|`sender-contact`
+|Optional phone, e-mail, … in the letterhead.
+
+|`return-address`
+|Overrides the return address (default: `sender`, joined with `·`).
+
+|`recipient`
+|Address in the window, up to 6 lines.
+
+|`notice`
+|Optional note above the address, e.g. `Einschreiben`.
+
+|`info`
+|Optional info block on the right, lines of `Label: value`. The date is
+added as the last line.
+
+|`date`
+|Date. Default: today, written out (`29. November 2026`).
+
+|`place`
+|Optional place before the date (`Musterstadt, 29. November 2026`).
+
+|`din-form`
+|`B` (default) or `A`: address field 45 mm or 27 mm from the top.
+
+|`foldmarks!`, `holemark!`
+|Leave out the fold marks / the hole mark (they are on by default).
+
+|`lang`
+|`de` (default) or `en`: labels and page numbers (`Seite 1 von 2`).
+|===
+
+Multi-page letters get page numbers at the bottom right; a single page gets
+none.
+
+The letter is ordinary AsciiDoc, so GitHub, editors and other tools show it
+as normal text. Only the layout is specific to this app.
+
+== Layout (DIN 5008)
+
+All positions are from the top left corner of the A4 page.
+
+[cols="2,1,1"]
+|===
+| |Form A |Form B
+
+|Address field (85 × 45 mm, 20 mm from the left)
+|27 mm
+|45 mm
+
+|Information block (125 mm from the left)
+|32 mm
+|50 mm
+
+|Subject line
+|80.46 mm
+|98.46 mm
+
+|Fold marks
+|87 mm, 192 mm
+|105 mm, 210 mm
+
+|Hole mark
+2+|148.5 mm
+|===
+
+The first 17.7 mm of the address field hold the return address and the
+notice, the remaining 27.3 mm the recipient. Text margins: 25 mm left,
+20 mm right, 20 mm top on follow-on pages. The *Guides* checkbox outlines
+the address field, the info block and the text area in the preview.
+
+== Files
+
+[cols="1,3"]
+|===
+|`index.html`, `css/editor.css`, `js/editor.js` |The editor.
+|`js/letter.js` |AsciiDoc → letter parts (page 1 elements, text, page rules).
+|`js/preview.js` |Builds the preview document that Paged.js paginates.
+|`css/letter.css` |The letter layout, used for the preview and for printing.
+|`css/preview.css` |Screen-only look of the preview (page shadows, guides).
+|`examples/` |Example letters.
+|`vendor/` |Asciidoctor.js and Paged.js (MIT), see `scripts/update-vendor.sh`.
+|===
+
+The preview runs in a sandboxed iframe, so scripts in a letter (AsciiDoc
+passthrough) can't reach the editor.
+
+== Roadmap
+
+* Store letters in Nextcloud (WebDAV), later as a Nextcloud app.
+* Sender profiles, so the address doesn't have to be in every letter.
+* More input formats, e.g. Markdown.

@@ -1,0 +1,21 @@
+/* Screen-only styles for the preview iframe. Added after Paged.js has
+ * rendered the pages, because Paged.js drops @media screen rules. */
+
+@media screen {
+  html { background: #d9d9d9; }
+  .pagedjs_pages {
+    zoom: var(--preview-zoom, 1);
+    padding: 6mm 0;
+  }
+  .pagedjs_page {
+    background: #fff;
+    margin: 0 auto 6mm;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Optional guides: address field, info block, text area. */
+  html.show-guides .din-address { outline: 0.3mm dashed #d33; }
+  html.show-guides .din-zone { border-bottom: 0.2mm dotted #d33; }
+  html.show-guides .din-info-wrap { outline: 0.3mm dashed #39c; min-height: 10mm; }
+  html.show-guides .pagedjs_area { outline: 0.2mm dotted #999; }
+}
