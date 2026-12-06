@@ -27,11 +27,14 @@ jobs:
         with:
           persist-credentials: false
 
+      # No npm cache, not even setup-node's default one: this builds what gets
+      # published, so it restores nothing another run could have written
+      # (cache poisoning).
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
-          cache: npm
+          package-manager-cache: false
 
       - name: Install dependencies
         run: npm ci

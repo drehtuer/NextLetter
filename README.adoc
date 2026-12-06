@@ -151,7 +151,7 @@ the address field, the info block and the text area in the preview.
 |`vendor/` |Asciidoctor.js and Paged.js (MIT), see `scripts/update-vendor.sh`.
 |`scripts/build-site.mjs` |Builds the GitHub Pages site: this documentation plus the editor.
 |`.github/workflows/pages.yml` |Publishes the site for each release tag.
-|`.pre-commit-config.yaml`, `.github/workflows/prek.yml` |Hygiene checks (whitespace, merge markers, private keys, file syntax), run by https://prek.j178.dev[prek] on every pull request; `prek install` makes them the git hook. `vendor/` is left as upstream ships it.
+|`.pre-commit-config.yaml`, `.github/workflows/prek.yml` |Hygiene checks (whitespace, merge markers, private keys, file syntax) and the workflow linters actionlint and zizmor, run by https://prek.j178.dev[prek] on every pull request; `prek install` makes them the git hook. `vendor/` is left as upstream ships it.
 |===
 
 == Releases
