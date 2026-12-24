@@ -40,8 +40,12 @@ function formatToday(lang) {
   }).format(new Date());
 }
 
+// Plain text of an HTML fragment. Everything from a `<` up to the next `>` is
+// dropped; an unterminated tag is dropped too, so no markup is left over.
 function stripTags(html) {
-  return html.replace(/<[^>]*>/g, '')
+  const [text, ...tags] = html.split('<');
+  const rest = tags.map((s) => (s.includes('>') ? s.slice(s.indexOf('>') + 1) : ''));
+  return [text, ...rest].join('')
     .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 }
